@@ -9,10 +9,19 @@ import "bootstrap"
 import '../styles/index.css'
 
 // components
-import Home from './components/Home';
+import {SecondsCounter} from './components/SecondsCounter.jsx';
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <Home/>
-  </React.StrictMode>,
-)
+const root = ReactDOM.createRoot(document.getElementById('root'));
+
+let counter = 0;
+
+setInterval(function() {
+  counter++;
+
+  root.render(
+    <React.StrictMode>
+      <SecondsCounter seconds={counter} />
+    </React.StrictMode>
+  );
+}, 1000);
+
